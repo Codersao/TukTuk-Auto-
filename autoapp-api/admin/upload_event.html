@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Upload Event - Codersao AutoApp</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #e6ffe6, #fffaf0);
+      margin: 0;
+      padding: 40px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: goldenrod;
+      margin-bottom: 30px;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    input[type="password"],
+    input[type="tel"] {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(to right, #66bb6a, #a5d6a7);
+      color: #333;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #81c784, #c8e6c9);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #login-section {
+      max-width: 400px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .success {
+      color: green;
+      font-size: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Section -->
+  <div id="login-section">
+    <h2>Admin Login</h2>
+    <div class="error" id="login-error"></div>
+    <input type="tel" id="phone" placeholder="Enter Phone Number" />
+    <input type="password" id="password" placeholder="Enter Password" />
+    <button onclick="checkLogin()">Login</button>
+  </div>
+
+  <!-- Upload Form -->
+  <form id="upload-form" class="hidden" action="../upload_event.php" method="POST" enctype="multipart/form-data">
+    <h2>Upload Event</h2>
+    <input type="text" name="title" placeholder="Event Title" required />
+    <input type="file" name="media" accept="image/*,video/*" required />
+    <button type="submit">Upload Event</button>
+  </form>
+
+  <script>
+    function checkLogin() {
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorBox = document.getElementById("login-error");
+
+      if (phone === "8000760491" && password === "Jatin@2000") {
+        document.getElementById("login-section").classList.add("hidden");
+        document.getElementById("upload-form").classList.remove("hidden");
+        errorBox.textContent = '';
+      } else {
+        errorBox.textContent = "Invalid credentials. Try again.";
+      }
+    }
+  </script>
+
+</body>
+</html>
